@@ -1,0 +1,29 @@
+blanc@Byobas MINGW64 ~/Documents/python_mod/mysql_py/PD_ API
+$ python usertable_manipulation.py 
+Successfully Connected to MySQL database
+============================================================
+  Python Database API — RegistrationDB Demo
+============================================================
+
+User table created and populated successfully.
+get_all_users():
+  Email: ywbaek@perscholas.org | Name: young | Password: letsgomets
+  Email: mcordon@perscholas.org | Name: marcial | Password: perscholas
+  Email: mhaseeb@perscholas.org | Name: haseeb | Password: platform
+
+  Email: mhaseeb@perscholas.org | Password: platform
+
+validate_user('ywbaek@perscholas.org', 'letsgomets'):  VALID
+
+validate_user('ywbaek@perscholas.org', 'wrongpassword'):  INVALID
+
+update_user('mcordon@perscholas.org', 'marcial_updated', 'newpass123'):  SUCCESS
+
+--- All users after update ---
+get_all_users():
+  Email: ywbaek@perscholas.org | Name: young | Password: letsgomets
+  Email: mcordon@perscholas.org | Name: marcial_updated | Password: newpass123
+  Email: mhaseeb@perscholas.org | Name: haseeb | Password: platform
+
+Manual verification SQL:
+  mysql -u root -p registrationdb -e "SELECT * FROM user;"
